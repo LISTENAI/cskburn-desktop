@@ -6,12 +6,12 @@ Project notes for AI coding agents working in this repository. Prefer reading th
 
 ## Project
 
-Desktop flashing utility for LISTENAI CSK series chips (CSK6, LS26). Tauri 2 app: Vue 3 + Naive UI frontend, Rust backend, with the upstream [`cskburn`](https://github.com/LISTENAI/cskburn) CLI bundled as a sidecar binary.
+Desktop flashing utility for LISTENAI CSK series chips (CSK6, CSK7/VenusA, LS26). Tauri 2 app: Vue 3 + Naive UI frontend, Rust backend, with the upstream [`cskburn`](https://github.com/LISTENAI/cskburn) CLI bundled as a sidecar binary.
 
 ## Commands & toolchain
 
 - Scripts live in [package.json](package.json) under `scripts` — check there for the current `dev` / `build` / `lint` / `tauri` entry points rather than memorizing them.
-- Rust side: `cargo check` / `cargo clippy` inside [src-tauri/](src-tauri/) for fast feedback. There is no separate test suite.
+- Rust side: `cargo check` / `cargo clippy` inside [src-tauri/](src-tauri/) for fast feedback. Frontend and sidecar regression tests live in `tests/`; run `npm test` (Vitest).
 - Supported targets (and bundled sidecar triples) are listed in [src-tauri/cskburn-cli/update.sh](src-tauri/cskburn-cli/update.sh); that script is also how you bump the bundled cskburn binary to a new upstream release.
 
 ## Architecture

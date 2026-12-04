@@ -116,6 +116,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Run regression tests
+        run: npm test
+
       - name: Update updater configuration
         shell: python
         run: |
