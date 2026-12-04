@@ -3,7 +3,7 @@ cskburn-desktop
 
 [![release][release-img]][release-url] [![downloads][downloads-img]][downloads-url] [![license][license-img]][license-url] [![issues][issues-img]][issues-url] [![stars][stars-img]][stars-url] [![commits][commits-img]][commits-url]
 
-聆思 CSK 系列芯片桌面烧录工具。
+聆思 CSK 系列芯片桌面烧录工具，支持 CSK6（Venus）、CSK7（VenusA）和 LS26（Arcs）。
 
 ![](screenshot.png)
 
@@ -58,17 +58,37 @@ brew install --cask listenai/tap/cskburn-desktop
 sudo xattr -r -d com.apple.quarantine '/Applications/cskburn desktop.app'
 ```
 
+## VenusA / CSK7 串口烧录
+
+1. 连接开发板烧录串口，选择对应串口及 **CSK7** 芯片。
+2. 添加固件并确认烧录地址；LPK 的 `venusa`、`csk7` 或 `CSK7…` 芯片标签会自动选择 CSK7。
+3. 支持原始 Flash 偏移及 `0x30000000` 起始的 XIP 地址；`0x38000000` 起始的 PSRAM 不作为 Flash 烧录区域。
+4. 开始烧录并检查校验结果。默认波特率为 1500000，自动复位由 cskburn 处理。
+
+内置 cskburn 为 **v1.32.0-alpha.5**（预发布版），五个平台统一更新，包含 VenusA Loader、自动复位和 Chip ID 修复。
+
 ## 开发
 
 所需开发环境：
 
 * [Rust](https://www.rust-lang.org/) >= 1.78.0
-* [Node.js](https://nodejs.org/) v20 (LTS)
+* [Node.js](https://nodejs.org/) >= 22.12（建议使用当前 LTS）
 
 ```bash
 npm install
 npm run tauri dev
 ```
+
+运行回归测试和静态检查：
+
+```bash
+npm test
+npm run lint
+npm run build
+cd src-tauri && cargo check
+```
+
+测试覆盖芯片标签识别、Flash 地址边界、sidecar 参数与日志回调，以及五个平台的 Venusa 支持标识；当前主机还会执行 sidecar 帮助和版本检查。实际硬件验证记录见 [Venusa 验证记录](docs/venusa-validation.md)。
 
 主要使用了以下开源项目：
 

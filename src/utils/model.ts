@@ -25,6 +25,15 @@ export const MODELS: IModelDefinition[] = [
     ],
   },
   {
+    name: 'venusa',
+    brandName: 'CSK7',
+    match: (slug) => slug.toLowerCase() === 'venusa' ||
+      slug.toLowerCase().startsWith('csk7'),
+    flashRegions: [
+      { base: 0x30000000, size: FLASH_SIZE_128M },
+    ],
+  },
+  {
     name: 'arcs',
     brandName: 'LS26',
     match: (slug) => slug.toLowerCase() === 'arcs' ||

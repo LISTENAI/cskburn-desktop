@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "vitest run",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint src/",
@@ -44,6 +45,7 @@
     "typescript-eslint": "^8.58.2",
     "vfonts": "^0.0.3",
     "vite": "^8.0.8",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.2.6"
   },
   "browserslist": [
