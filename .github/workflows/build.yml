@@ -134,6 +134,12 @@ jobs:
                        and os.getenv('TAURI_SIGNING_PRIVATE_KEY') is not None
 
           tauri_conf['bundle']['createUpdaterArtifacts'] = 'v1Compatible' if create_updater else False
+          if "${{ matrix.platform }}" == "macos-latest" \
+             and not os.getenv('APPLE_CERTIFICATE'):
+            # Re-sign the app bundle and bundled sidecar after Tauri injects
+            # external binaries. This keeps the ad-hoc signature internally
+            # consistent when no Apple Developer certificate is configured.
+            tauri_conf['bundle']['macOS'] = {'signingIdentity': '-'}
 
           with open(tauri_conf_path, 'w') as f:
             json.dump(tauri_conf, f, indent=2)
@@ -150,6 +156,16 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: '${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}'
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+
+      - name: Verify macOS app bundle
+        if: startsWith(matrix.platform, 'macos')
+        shell: bash
+        run: |
+          app=$(find src-tauri/target/${{ matrix.target }}/release/bundle/macos -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          codesign --verify --deep --strict --verbose=4 "$app"
+          test -x "$app/Contents/MacOS/cskburn-desktop"
+          test -x "$app/Contents/MacOS/cskburn"
 
       - name: Collect artifacts
         shell: python
