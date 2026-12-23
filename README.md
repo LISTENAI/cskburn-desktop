@@ -3,7 +3,13 @@ cskburn-desktop
 
 [![release][release-img]][release-url] [![downloads][downloads-img]][downloads-url] [![license][license-img]][license-url] [![issues][issues-img]][issues-url] [![stars][stars-img]][stars-url] [![commits][commits-img]][commits-url]
 
-聆思 CSK 系列芯片桌面烧录工具，支持 CSK6（Venus）、CSK7（VenusA）和 LS26（Arcs）。
+聆思 CSK 系列芯片桌面烧录工具。
+
+## 芯片支持
+
+- CSK6（Venus）
+- CSK7（VenusA）
+- LS26（Arcs）
 
 ![](screenshot.png)
 
@@ -57,28 +63,6 @@ brew install --cask listenai/tap/cskburn-desktop
 ```bash
 sudo xattr -r -d com.apple.quarantine '/Applications/cskburn desktop.app'
 ```
-
-## GitHub Actions macOS 公证
-
-Release tag（`v*`）会在 macOS runner 上使用 Apple Developer ID Application 证书签名，并通过 Apple notarization 公证和 stapler 固化票据。需要在 GitHub 仓库的 Actions secrets 中配置：
-
-- `MACOS_CERT_P12_BASE64`：Developer ID Application 证书 `.p12` 文件的 Base64 内容。
-- `MACOS_CERT_PASSWORD`：`.p12` 导出密码。
-- `MACOS_SIGN_IDENTITY`：可选，证书名称或 SHA-1 指纹。未设置时必须只导入一个 Developer ID Application 证书。
-- `APPLE_API_KEY_P8_BASE64`：App Store Connect API key `.p8` 文件的 Base64 内容。
-- `APPLE_API_KEY_ID`：App Store Connect API key ID。
-- `APPLE_API_ISSUER_ID`：App Store Connect API issuer ID。
-
-API key 需要具有提交构建公证的权限。证书对应的 Team ID 必须与 App Store Connect issuer 所属团队一致。Pull request 仍使用 ad-hoc 签名，只有 `v*` tag 会强制执行签名、公证和 stapler 校验。
-
-## VenusA / CSK7 串口烧录
-
-1. 连接开发板烧录串口，选择对应串口及 **CSK7** 芯片。
-2. 添加固件并确认烧录地址；LPK 的 `venusa`、`csk7` 或 `CSK7…` 芯片标签会自动选择 CSK7。
-3. 支持原始 Flash 偏移及 `0x30000000` 起始的 XIP 地址；`0x38000000` 起始的 PSRAM 不作为 Flash 烧录区域。
-4. 开始烧录并检查校验结果。默认波特率为 1500000，自动复位由 cskburn 处理。
-
-内置 cskburn 为 **v1.32.0-alpha.5**（预发布版），五个平台统一更新，包含 VenusA Loader、自动复位和 Chip ID 修复。
 
 ## 开发
 
